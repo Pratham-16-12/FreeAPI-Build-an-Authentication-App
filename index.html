@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuthFlow — Secure Authentication</title>
+    <meta name="description" content="A complete authentication flow with register, login, and user dashboard built with the FreeAPI auth module." />
+    <meta name="author" content="Pratham Bhardwaj" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="bg-grid"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <!-- ── BRANDING PANEL (left side on desktop) ── -->
+    <aside class="brand-panel" id="brandPanel">
+      <div class="brand-inner">
+        <div class="brand-logo">
+          <span class="brand-icon">🔐</span>
+          <span class="brand-name">AuthFlow</span>
+        </div>
+        <div class="brand-copy">
+          <h2 class="brand-headline">Your identity,<br /><em>secured.</em></h2>
+          <p class="brand-sub">A complete authentication experience — register, login, and manage your account with ease.</p>
+        </div>
+        <div class="brand-badges">
+          <span class="badge">🔒 Cookie Sessions</span>
+          <span class="badge">⚡ FreeAPI Powered</span>
+          <span class="badge">✅ Secure Auth Flow</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT AREA ── -->
+    <main class="content-area" id="contentArea">
+
+      <!-- ────────── LOGIN VIEW ────────── -->
+      <section class="view" id="viewLogin">
+        <div class="form-card">
+          <div class="form-header">
+            <h1 class="form-title">Welcome back</h1>
+            <p class="form-sub">Sign in to your account</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="loginUsername">Username</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="loginUsername" name="username" class="field-input"
+                  placeholder="Enter your username" autocomplete="username" required />
+              </div>
+              <span class="field-error" id="loginUsernameErr"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔑</span>
+                <input type="password" id="loginPassword" name="password" class="field-input"
+                  placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="toggle-pw" id="toggleLoginPw" aria-label="Show password">👁</button>
+              </div>
+              <span class="field-error" id="loginPasswordErr"></span>
+            </div>
+
+            <div class="alert" id="loginAlert" style="display:none"></div>
+
+            <button type="submit" class="btn-primary" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="spinner" id="loginSpinner"></span>
+            </button>
+          </form>
+
+          <p class="form-switch">
+            Don't have an account?
+            <button class="link-btn" id="goToRegister">Create one →</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- ────────── REGISTER VIEW ────────── -->
+      <section class="view" id="viewRegister" style="display:none">
+        <div class="form-card">
+          <div class="form-header">
+            <h1 class="form-title">Create account</h1>
+            <p class="form-sub">Get started for free</p>
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="fields-row">
+              <div class="field-group">
+                <label class="field-label" for="regUsername">Username</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="regUsername" name="username" class="field-input"
+                    placeholder="doejohn" autocomplete="username" required minlength="3" />
+                </div>
+                <span class="field-error" id="regUsernameErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regEmail">Email</label>
+                <div class="input-wrap">
+                  <span class="input-icon">✉️</span>
+                  <input type="email" id="regEmail" name="email" class="field-input"
+                    placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <span class="field-error" id="regEmailErr"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="regPassword">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔑</span>
+                <input type="password" id="regPassword" name="password" class="field-input"
+                  placeholder="Min. 8 characters" autocomplete="new-password" required minlength="6" />
+                <button type="button" class="toggle-pw" id="toggleRegPw" aria-label="Show password">👁</button>
+              </div>
+              <span class="field-error" id="regPasswordErr"></span>
+              <!-- Password strength bar -->
+              <div class="pw-strength" id="pwStrengthWrap" style="display:none">
+                <div class="pw-bar" id="pwBar"></div>
+                <span class="pw-label" id="pwLabel"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="regRole">Role</label>
+              <div class="input-wrap">
+                <span class="input-icon">🏷️</span>
+                <select id="regRole" name="role" class="field-input field-select" required>
+                  <option value="USER">User</option>
+                  <option value="ADMIN">Admin</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="alert" id="registerAlert" style="display:none"></div>
+
+            <button type="submit" class="btn-primary" id="registerBtn">
+              <span class="btn-text">Create Account</span>
+              <span class="spinner" id="registerSpinner"></span>
+            </button>
+          </form>
+
+          <p class="form-switch">
+            Already have an account?
+            <button class="link-btn" id="goToLogin">Sign in →</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- ────────── DASHBOARD VIEW ────────── -->
+      <section class="view" id="viewDashboard" style="display:none">
+        <div class="dashboard-card">
+
+          <!-- Loading state -->
+          <div class="dash-loading" id="dashLoading">
+            <div class="dash-spinner"></div>
+            <p>Loading your profile…</p>
+          </div>
+
+          <!-- Profile content -->
+          <div class="dash-content" id="dashContent" style="display:none">
+
+            <div class="profile-hero">
+              <div class="avatar" id="profileAvatar"></div>
+              <div class="profile-info">
+                <h2 class="profile-name" id="profileName"></h2>
+                <p class="profile-email" id="profileEmail"></p>
+                <span class="role-badge" id="profileRole"></span>
+              </div>
+              <button class="btn-logout" id="logoutBtn">
+                <span class="btn-text">Sign Out</span>
+                <span class="spinner" id="logoutSpinner"></span>
+              </button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-icon">🔐</span>
+                <div>
+                  <p class="stat-label">Login Status</p>
+                  <p class="stat-value green">Active Session</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-icon">📅</span>
+                <div>
+                  <p class="stat-label">Account Created</p>
+                  <p class="stat-value" id="profileCreated"></p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-icon">✅</span>
+                <div>
+                  <p class="stat-label">Email Verified</p>
+                  <p class="stat-value" id="profileVerified"></p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-icon">🆔</span>
+                <div>
+                  <p class="stat-label">User ID</p>
+                  <p class="stat-value mono" id="profileId"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="raw-section">
+              <button class="raw-toggle" id="rawToggle">
+                <span>{ } </span> View Raw Response
+              </button>
+              <pre class="raw-json" id="rawJson" style="display:none"></pre>
+            </div>
+          </div>
+
+          <!-- Error fetching profile -->
+          <div class="dash-error" id="dashError" style="display:none">
+            <span>😕</span>
+            <p id="dashErrorMsg">Failed to load profile.</p>
+            <button class="btn-secondary" id="retryProfile">Retry</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Built by <a href="https://prathamdev.in" target="_blank" rel="noopener" id="authorLink">Pratham Bhardwaj</a> · ChaiCode Web Dev Cohort 2026 · Powered by <a href="https://freeapi.app" target="_blank" rel="noopener" id="apiLink">FreeAPI.app</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
